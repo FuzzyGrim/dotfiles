@@ -459,7 +459,7 @@ user_pref("dom.disable_beforeunload", true);
 user_pref("dom.disable_window_move_resize", true);
 /* 2403: block popup windows
  * [SETTING] Privacy & Security>Permissions>Block pop-up windows ***/
-user_pref("dom.disable_open_during_load", true);
+user_pref("dom.disable_open_during_load", false);
 /* 2404: limit events that can cause a popup [SETUP-WEB] ***/
 user_pref("dom.popup_allowed_events", "click dblclick mousedown pointerdown");
 
