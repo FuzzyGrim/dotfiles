@@ -115,3 +115,10 @@ See the above repository for updates as well as full license text. */
   visibility: collapse;
 }
 #main-menubar{ height: 100%; }
+
+
+/* HIDE TREE STYLE TAB SIDEBAR HEADER */
+
+#sidebar-header {
+  display: none !important;
+}
