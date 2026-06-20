@@ -117,8 +117,12 @@ See the above repository for updates as well as full license text. */
 #main-menubar{ height: 100%; }
 
 
-/* HIDE TREE STYLE TAB SIDEBAR HEADER */
-
-#sidebar-header {
-  display: none !important;
+/* BOOKMARKS TOOLBAR BACKGROUND COLOR */
+#PersonalToolbar{
+  padding-inline: 0px !important;
 }
+#personal-bookmarks{
+  background-color: #2b2a33 !important;
+  padding-inline: 5px !important;
+}
+
