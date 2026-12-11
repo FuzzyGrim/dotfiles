@@ -20,47 +20,67 @@ See the above repository for updates as well as full license text. */
 
 
 /* AUTOHIDE BOOKMARKS TOOLBAR BEHAVIOR */
-/* Source file https://github.com/MrOtherGuy/firefox-csshacks/tree/master/chrome/autohide_bookmarks_toolbar.css made available under Mozilla Public License v. 2.0 */
+/* Source file https://github.com/MrOtherGuy/firefox-csshacks/tree/master/chrome/autohide_bookmarks_toolbar.css made available under Mozilla Public License v. 2.0
+See the above repository for updates as well as full license text. */
+
+:root{
+  --uc-toolbox-background-image: var(--toolbox-background-image,var(--toolbar-bgimage));
+  --uc-toolbox-background-color: var(--toolbox-background-color,var(--toolbox-bgcolor));
+  --uc-toolbar-background-color: var(--toolbar-background-color,var(--toolbar-bgcolor));
+}
+
 #PersonalToolbar{
-  --uc-bm-height: 20px; /* Might need to adjust if the toolbar has other buttons */
+  --uc-bm-height: calc(1lh + 4px); /* Might need to adjust if the toolbar has other buttons */
   --uc-bm-padding: 4px; /* Vertical padding to be applied to bookmarks */
-  --uc-autohide-toolbar-delay: 300ms; /* The toolbar is hidden after 0.3s */
-  
+  --uc-autohide-toolbar-delay: 600ms; /* The toolbar is hidden after 0.6s */
+
   /* 0deg = "show" ; 90deg = "hide" ;  Set the following to control when bookmarks are shown */
   --uc-autohide-toolbar-focus-rotation: 0deg; /* urlbar is focused */
   --uc-autohide-toolbar-hover-rotation: 0deg; /* cursor is over the toolbar area */
+  --uc-toolbarbutton-inner-padding: var(--toolbarbutton-padding-inner,var(--toolbarbutton-inner-padding));
+  --uc-toolbarbutton-outer-padding: var(--toolbarbutton-padding-outer,var(--toolbarbutton-outer-padding));
+  --uc-bmb-bottom-margin: -1px;
 }
 
 :root[uidensity="touch"] #PersonalToolbar{ --uc-bm-padding: 7px }
 
 #PersonalToolbar:not([customizing]){
   position: relative;
-  margin-bottom: calc(-1px - var(--uc-bm-height) - 2 * var(--uc-bm-padding));
+  margin-bottom: calc(var(--uc-bmb-bottom-margin) - var(--uc-bm-height) - 2 * var(--uc-bm-padding));
   transform: rotateX(90deg);
   transform-origin: top;
   transition: transform 135ms linear var(--uc-autohide-toolbar-delay) !important;
   z-index: 1;
   /* The following properties should allow the themes with trasparent toolbars to work */
   background-color: transparent !important;
-  background-repeat: no-repeat,no-repeat,var(--lwt-background-tiling);
+  background-repeat: no-repeat,var(--lwt-background-tiling);
     /* y position will be wrong if menubar is enabled... */
-  --uc-bg-y: calc(-2 * (var(--tab-block-margin) + var(--toolbarbutton-inner-padding) + var(--toolbarbutton-outer-padding)) - var(--tab-min-height) - 24px - var(--bookmark-block-padding));
-  background-position: top left,top left,var(--lwt-background-alignment,top left);
-  background-position-y:top,top,var(--uc-bg-y),var(--uc-bg-y),var(--uc-bg-y);
-  background-image: var(--toolbar-bgimage,linear-gradient(transparent,transparent)), linear-gradient(var(--toolbar-bgcolor),var(--toolbar-bgcolor)),var(--lwt-header-image,var(--lwt-additional-images)) !important;
+  --uc-bg-y: calc(-2 * (var(--tab-margin-block,var(--tab-block-margin,0px)) + var(--uc-toolbarbutton-inner-padding) + var(--uc-toolbarbutton-outer-padding)) - var(--tab-min-height) - 24px - var(--bookmark-block-padding));
+  background-position: top left,var(--lwt-background-alignment,top left);
+  background-position-y:0,var(--uc-bg-y),var(--uc-bg-y),var(--uc-bg-y);
+  background-size: cover, var(--toolbox-background-size), auto, auto,auto,auto;
+  background-image: linear-gradient(var(--uc-toolbar-background-color)),
+    var(--uc-toolbox-background-image,var(--uc-toolbar-background-image,linear-gradient(transparent))),
+    var(--lwt-header-image,var(--lwt-additional-images)),
+    linear-gradient(var(--uc-toolbox-background-color)) !important;
 }
-@media (-moz-bool-pref: "sidebar.verticalTabs"), -moz-pref("sidebar.verticalTabs"){
+/* This is simply for Firefox < 150 */
+.browser-toolbox-background > #PersonalToolbar:not([customizing]){
+  background-repeat: no-repeat,no-repeat,var(--lwt-background-tiling);
+  background-position: top left,top left,var(--lwt-background-alignment,top left);
+  background-position-y:0,var(--uc-bg-y),var(--uc-bg-y),var(--uc-bg-y);
+}
+@media -moz-pref("sidebar.verticalTabs"){
   #PersonalToolbar{
-    --toolbar-bgcolor: transparent;
+    --uc-toolbar-background-color: transparent;
   }
   #PersonalToolbar:not([customizing]){
-    background-color: inherit !important;
     margin-bottom: calc(0px - var(--uc-bm-height) - 2 * var(--uc-bm-padding));
-    --uc-bg-y: calc(0px - (2 * var(--toolbarbutton-inner-padding) + var(--toolbarbutton-outer-padding)) - 27px - var(--bookmark-block-padding));
+    --uc-bg-y: calc(0px - (2 * var(--uc-toolbarbutton-inner-padding) + var(--uc-toolbarbutton-outer-padding)) - 27px - var(--bookmark-block-padding));
   }
 }
 :root[uidensity="compact"] #PersonalToolbar{
-  --toolbarbutton-outer-padding: 1px !important;
+  --uc-toolbarbutton-outer-padding: 1px !important;
 }
 #PlacesToolbarItems > .bookmark-item,
 #OtherBookmarks,
@@ -79,12 +99,49 @@ See the above repository for updates as well as full license text. */
   transition-delay: 100ms !important;
   transform: rotateX(var(--uc-autohide-toolbar-hover-rotation,0));
 }
-
-#navigator-toolbox:hover > #nav-bar:focus-within + #PersonalToolbar {  
+:root:not([lwtheme]) #PersonalToolbar{
+  background-color: var(--toolbox-background-color) !important;
+  background-image: image(var(--toolbar-background-color,var(--toolbar-bgcolor))), var(--toolbox-background-image) !important;
+  background-repeat: repeat !important;
+}
+#nav-bar.browser-titlebar + #PersonalToolbar{
+  background-color: var(--uc-toolbox-background-color) !important;
+}
+#navigator-toolbox:hover > #nav-bar:focus-within + #PersonalToolbar {
   transform: rotateX(0);
 }
 #navigator-toolbox{
   --browser-area-z-index-toolbox: 4;
+}
+@media -moz-pref("browser.nova.enabled"){
+  #navigator-toolbox{
+    overflow: visible !important;
+  }
+  #PersonalToolbar{
+    --uc-bmb-bottom-margin: -2px;
+  }
+  :root[builtintheme] #PersonalToolbar{
+    background-repeat: no-repeat repeat;
+  }
+}
+/* Create and set the following pref to enable compatibility with multi-row_bookmarks.css
+ This would break buttons placed in the toolbar but that is likely not happening if you are using multi-row setup  */
+@media -moz-pref("userchrome.autohidebookmarks.multi-row-bookmarks.compatibility.enabled"){
+  #PersonalToolbar:not([customizing]){
+    min-height: 0 !important;
+    margin-bottom: 0;
+    height: 0;
+    overflow-y: visible !important;
+    z-index: 2;
+    padding-inline: 0 !important;
+  }
+  #personal-bookmarks{
+    background: inherit;
+    height: min-content;
+  }
+  #PlacesToolbarDropIndicatorHolder{
+    pointer-events: none !important;
+  }
 }
 
 
